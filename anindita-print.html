@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Anindita Print – Percetakan Purbalingga</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --orange: #F97316;
+      --orange-light: #FED7AA;
+      --orange-dark: #C2410C;
+      --navy: #0F172A;
+      --navy-soft: #1E293B;
+      --cream: #FFFBF5;
+      --gray: #64748B;
+      --gray-light: #F1F5F9;
+      --white: #FFFFFF;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background: var(--cream); color: var(--navy); overflow-x: hidden; }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 5%;
+      background: rgba(255,251,245,0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(249,115,22,0.12);
+    }
+    .logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.3rem; color: var(--navy); text-decoration: none; }
+    .logo span { color: var(--orange); }
+    .nav-links { display: flex; gap: 22px; list-style: none; }
+    .nav-links a { font-weight: 500; font-size: 0.84rem; color: var(--gray); text-decoration: none; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--orange); }
+    .nav-cta { background: var(--orange); color: white; padding: 10px 20px; border-radius: 999px; font-weight: 600; font-size: 0.84rem; text-decoration: none; transition: all 0.2s; white-space: nowrap; }
+    .nav-cta:hover { background: var(--orange-dark); transform: translateY(-1px); }
+    .hamburger { display: none; background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--navy); }
+    .mobile-menu {
+      display: none; position: fixed; top: 64px; left: 0; right: 0; z-index: 199;
+      background: rgba(255,251,245,0.98); backdrop-filter: blur(12px);
+      flex-direction: column; padding: 20px 6%; gap: 0;
+      border-bottom: 1px solid rgba(249,115,22,0.12);
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a { font-weight: 600; color: var(--navy); text-decoration: none; font-size: 0.95rem; padding: 12px 0; border-bottom: 1px solid var(--gray-light); }
+    .mobile-menu a:last-child { color: var(--orange); border: none; }
+
+    /* HERO */
+    .hero { min-height: 100vh; display: flex; align-items: center; padding: 100px 6% 60px; position: relative; overflow: hidden; }
+    .hero-bg { position: absolute; inset: 0; z-index: 0; background: radial-gradient(ellipse 60% 60% at 80% 40%, rgba(249,115,22,0.12) 0%, transparent 70%), radial-gradient(ellipse 40% 50% at 20% 70%, rgba(249,115,22,0.07) 0%, transparent 70%); }
+    .hero-dots { position: absolute; inset: 0; z-index: 0; background-image: radial-gradient(circle, rgba(249,115,22,0.18) 1px, transparent 1px); background-size: 36px 36px; }
+    .hero-content { position: relative; z-index: 1; max-width: 640px; }
+    .hero-badge { display: inline-flex; align-items: center; gap: 8px; background: var(--orange-light); color: var(--orange-dark); padding: 6px 16px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; margin-bottom: 24px; animation: fadeUp 0.6s ease both; }
+    .hero-badge::before { content: '●'; font-size: 0.5rem; }
+    h1 { font-family: 'Syne', sans-serif; font-size: clamp(2.4rem, 5vw, 3.8rem); font-weight: 800; line-height: 1.1; color: var(--navy); animation: fadeUp 0.6s 0.1s ease both; }
+    h1 .accent { color: var(--orange); }
+    .hero-sub { margin-top: 20px; font-size: 1.05rem; color: var(--gray); line-height: 1.7; animation: fadeUp 0.6s 0.2s ease both; }
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 36px; animation: fadeUp 0.6s 0.3s ease both; }
+    .btn-primary { background: var(--orange); color: white; padding: 14px 30px; border-radius: 999px; font-weight: 700; font-size: 0.95rem; text-decoration: none; transition: all 0.2s; display: flex; align-items: center; gap: 8px; }
+    .btn-primary:hover { background: var(--orange-dark); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(249,115,22,0.3); }
+    .btn-outline { border: 2px solid var(--navy); color: var(--navy); padding: 14px 30px; border-radius: 999px; font-weight: 700; font-size: 0.95rem; text-decoration: none; transition: all 0.2s; }
+    .btn-outline:hover { background: var(--navy); color: white; }
+    .hero-stats { display: flex; gap: 40px; margin-top: 56px; animation: fadeUp 0.6s 0.4s ease both; flex-wrap: wrap; }
+    .stat-num { font-family: 'Syne', sans-serif; font-size: 1.8rem; font-weight: 800; color: var(--orange); }
+    .stat-label { font-size: 0.8rem; color: var(--gray); margin-top: 2px; }
+
+    /* SECTION BASE */
+    section { padding: 90px 6%; }
+    .section-tag { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--orange); margin-bottom: 12px; }
+    .section-title { font-family: 'Syne', sans-serif; font-size: clamp(1.8rem, 3vw, 2.6rem); font-weight: 800; line-height: 1.2; }
+    .section-sub { color: var(--gray); margin-top: 12px; font-size: 1rem; line-height: 1.7; max-width: 520px; }
+
+    /* SERVICES */
+    #layanan { background: var(--navy); }
+    #layanan .section-title { color: white; }
+    #layanan .section-sub { color: #94A3B8; }
+    .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; margin-top: 48px; }
+    .service-card { background: var(--navy-soft); border: 1px solid rgba(255,255,255,0.07); border-radius: 20px; padding: 32px 28px; transition: all 0.3s; position: relative; overflow: hidden; }
+    .service-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--orange); transform: scaleX(0); transition: transform 0.3s; transform-origin: left; }
+    .service-card:hover { transform: translateY(-6px); border-color: rgba(249,115,22,0.3); }
+    .service-card:hover::before { transform: scaleX(1); }
+    .service-icon { font-size: 2.2rem; margin-bottom: 18px; }
+    .service-name { font-family: 'Syne', sans-serif; font-size: 1.1rem; font-weight: 700; color: white; margin-bottom: 10px; }
+    .service-desc { font-size: 0.88rem; color: #94A3B8; line-height: 1.6; }
+
+    /* HARGA */
+    #harga { background: var(--gray-light); }
+    .price-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-top: 48px; }
+    .price-card { background: white; border-radius: 20px; overflow: hidden; box-shadow: 0 2px 20px rgba(0,0,0,0.06); transition: transform 0.2s, box-shadow 0.2s; }
+    .price-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.1); }
+    .price-header { background: var(--orange); color: white; padding: 20px 28px; font-family: 'Syne', sans-serif; font-size: 1.1rem; font-weight: 700; }
+    .price-header.dark { background: var(--navy); }
+    .price-body { padding: 24px 28px; }
+    .price-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #F1F5F9; font-size: 0.9rem; }
+    .price-row:last-child { border: none; }
+    .price-row .label { color: var(--gray); }
+    .price-row .amount { font-weight: 700; color: var(--orange); font-family: 'Syne', sans-serif; }
+    .price-note { margin-top: 12px; font-size: 0.78rem; color: #94A3B8; font-style: italic; }
+
+    /* KALKULATOR */
+    #kalkulator { background: var(--navy); }
+    #kalkulator .section-title { color: white; }
+    #kalkulator .section-sub { color: #94A3B8; }
+    .calc-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 48px; align-items: start; }
+    .calc-form { background: var(--navy-soft); border-radius: 24px; padding: 36px; border: 1px solid rgba(255,255,255,0.07); }
+    .calc-group { margin-bottom: 22px; }
+    .calc-label { font-size: 0.8rem; font-weight: 600; color: #94A3B8; margin-bottom: 8px; display: block; text-transform: uppercase; letter-spacing: 0.06em; }
+    .calc-select, .calc-input {
+      width: 100%; padding: 12px 16px; border-radius: 12px;
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+      color: white; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.93rem;
+      outline: none; transition: border-color 0.2s;
+    }
+    .calc-select:focus, .calc-input:focus { border-color: var(--orange); }
+    .calc-select option { background: #1E293B; color: white; }
+    .qty-wrap { display: flex; align-items: center; border-radius: 12px; overflow: hidden; border: 1px solid rgba(255,255,255,0.1); }
+    .qty-btn { background: rgba(249,115,22,0.15); border: none; color: var(--orange); font-size: 1.3rem; width: 46px; height: 46px; cursor: pointer; transition: background 0.2s; flex-shrink: 0; }
+    .qty-btn:hover { background: rgba(249,115,22,0.3); }
+    .qty-val { flex: 1; text-align: center; background: rgba(255,255,255,0.06); color: white; font-weight: 700; font-size: 1rem; border: none; outline: none; font-family: 'Plus Jakarta Sans', sans-serif; height: 46px; }
+    .calc-result { background: linear-gradient(135deg, var(--orange) 0%, var(--orange-dark) 100%); border-radius: 24px; padding: 36px; position: sticky; top: 90px; }
+    .calc-result-label { font-size: 0.78rem; font-weight: 600; color: rgba(255,255,255,0.7); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 6px; }
+    .calc-result-title { font-family: 'Syne', sans-serif; font-size: 1.05rem; font-weight: 700; color: white; margin-bottom: 28px; }
+    .calc-breakdown { display: flex; flex-direction: column; gap: 12px; margin-bottom: 24px; }
+    .calc-row { display: flex; justify-content: space-between; font-size: 0.88rem; color: rgba(255,255,255,0.82); }
+    .calc-row.total { font-weight: 700; font-size: 0.95rem; color: white; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.2); }
+    .calc-total-price { font-family: 'Syne', sans-serif; font-size: 2.4rem; font-weight: 800; color: white; margin-bottom: 6px; }
+    .calc-total-note { font-size: 0.76rem; color: rgba(255,255,255,0.6); margin-bottom: 24px; }
+    .calc-wa-btn { display: flex; align-items: center; justify-content: center; gap: 8px; background: white; color: var(--orange); padding: 14px 24px; border-radius: 14px; border: none; font-weight: 700; font-size: 0.95rem; cursor: pointer; width: 100%; text-decoration: none; transition: all 0.2s; font-family: 'Plus Jakarta Sans', sans-serif; }
+    .calc-wa-btn:hover { background: rgba(255,255,255,0.9); transform: translateY(-2px); }
+
+    /* GALERI */
+    #galeri { background: var(--cream); }
+    .gallery-tabs { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 32px; margin-bottom: 36px; }
+    .gtab { padding: 8px 20px; border-radius: 999px; border: 2px solid #E2E8F0; background: white; font-weight: 600; font-size: 0.84rem; cursor: pointer; transition: all 0.2s; color: var(--gray); }
+    .gtab.active, .gtab:hover { background: var(--orange); border-color: var(--orange); color: white; }
+    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 18px; }
+    .gallery-item { border-radius: 18px; overflow: hidden; position: relative; aspect-ratio: 4/3; cursor: pointer; box-shadow: 0 4px 20px rgba(0,0,0,0.08); transition: transform 0.3s, box-shadow 0.3s; }
+    .gallery-item:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(0,0,0,0.14); }
+    .gallery-item:hover .gallery-overlay { opacity: 1; }
+    .gallery-thumb { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 10px; }
+    .gallery-thumb.c1 { background: linear-gradient(135deg, #FFF7ED, #FFEDD5); }
+    .gallery-thumb.c2 { background: linear-gradient(135deg, #F0FDF4, #DCFCE7); }
+    .gallery-thumb.c3 { background: linear-gradient(135deg, #EFF6FF, #DBEAFE); }
+    .gallery-thumb.c4 { background: linear-gradient(135deg, #FAF5FF, #F3E8FF); }
+    .gallery-thumb .gi { font-size: 3.5rem; }
+    .gallery-thumb-label { font-size: 0.8rem; font-weight: 600; color: var(--gray); }
+    .gallery-overlay { position: absolute; inset: 0; background: rgba(249,115,22,0.88); display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.3s; flex-direction: column; gap: 6px; }
+    .gallery-overlay-icon { font-size: 2rem; }
+    .gallery-overlay-text { color: white; font-weight: 700; font-size: 0.9rem; }
+    .lightbox { display: none; position: fixed; inset: 0; z-index: 999; background: rgba(0,0,0,0.85); align-items: center; justify-content: center; backdrop-filter: blur(6px); }
+    .lightbox.open { display: flex; }
+    .lightbox-inner { background: white; border-radius: 24px; padding: 44px 36px; max-width: 480px; width: 90%; text-align: center; position: relative; animation: popIn 0.3s ease; }
+    .lightbox-icon { font-size: 5rem; margin-bottom: 16px; }
+    .lightbox-title { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.4rem; margin-bottom: 10px; }
+    .lightbox-desc { color: var(--gray); font-size: 0.9rem; line-height: 1.7; }
+    .lightbox-close { position: absolute; top: 16px; right: 20px; font-size: 1.4rem; cursor: pointer; color: var(--gray); background: none; border: none; }
+    @keyframes popIn { from { transform: scale(0.85); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+    /* FORM ORDER */
+    #form-order { background: var(--gray-light); }
+    .order-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-top: 48px; align-items: start; }
+    .order-info { display: flex; flex-direction: column; gap: 18px; }
+    .order-benefit { display: flex; gap: 16px; align-items: flex-start; background: white; padding: 20px 22px; border-radius: 16px; box-shadow: 0 2px 12px rgba(0,0,0,0.04); }
+    .order-benefit-icon { font-size: 1.4rem; flex-shrink: 0; width: 44px; height: 44px; background: var(--orange-light); border-radius: 12px; display: flex; align-items: center; justify-content: center; }
+    .order-benefit-title { font-weight: 700; margin-bottom: 4px; font-size: 0.92rem; }
+    .order-benefit-desc { font-size: 0.82rem; color: var(--gray); line-height: 1.5; }
+    .order-form { background: white; border-radius: 24px; padding: 36px; box-shadow: 0 4px 32px rgba(0,0,0,0.07); }
+    .form-group { margin-bottom: 18px; }
+    .form-label { display: block; font-size: 0.78rem; font-weight: 600; color: var(--gray); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.05em; }
+    .form-control { width: 100%; padding: 12px 16px; border-radius: 12px; border: 2px solid var(--gray-light); background: var(--gray-light); font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.93rem; color: var(--navy); outline: none; transition: all 0.2s; }
+    .form-control:focus { border-color: var(--orange); background: white; }
+    .form-control::placeholder { color: #CBD5E1; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-submit { width: 100%; padding: 16px; background: var(--orange); color: white; border: none; border-radius: 14px; font-weight: 700; font-size: 1rem; cursor: pointer; font-family: 'Plus Jakarta Sans', sans-serif; transition: all 0.2s; display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 8px; }
+    .form-submit:hover { background: var(--orange-dark); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(249,115,22,0.3); }
+    .form-note { font-size: 0.76rem; color: var(--gray); text-align: center; margin-top: 12px; line-height: 1.6; }
+
+    /* CARA ORDER */
+    #order { background: var(--cream); }
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; margin-top: 48px; }
+    .step-card { background: white; border-radius: 20px; padding: 32px 24px; box-shadow: 0 2px 20px rgba(0,0,0,0.05); text-align: center; transition: transform 0.2s; }
+    .step-card:hover { transform: translateY(-4px); }
+    .step-num { width: 44px; height: 44px; border-radius: 50%; background: var(--orange-light); color: var(--orange-dark); font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.1rem; display: flex; align-items: center; justify-content: center; margin: 0 auto 18px; }
+    .step-icon { font-size: 2rem; margin-bottom: 14px; }
+    .step-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1rem; margin-bottom: 8px; }
+    .step-desc { font-size: 0.85rem; color: var(--gray); line-height: 1.6; }
+
+    /* KONTAK */
+    #kontak { background: var(--navy); }
+    #kontak .section-title { color: white; }
+    #kontak .section-sub { color: #94A3B8; }
+    .contact-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-top: 48px; align-items: start; }
+    .contact-info { display: flex; flex-direction: column; gap: 18px; }
+    .contact-item { display: flex; gap: 16px; align-items: flex-start; background: var(--navy-soft); padding: 20px 24px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.07); }
+    .contact-icon { font-size: 1.3rem; flex-shrink: 0; width: 42px; height: 42px; background: rgba(249,115,22,0.15); border-radius: 12px; display: flex; align-items: center; justify-content: center; }
+    .contact-label { font-size: 0.76rem; color: #64748B; margin-bottom: 4px; }
+    .contact-val { font-weight: 600; color: white; font-size: 0.93rem; line-height: 1.5; }
+    .wa-btn { display: flex; align-items: center; justify-content: center; gap: 10px; background: #25D366; color: white; padding: 18px 32px; border-radius: 16px; font-weight: 700; font-size: 1.05rem; text-decoration: none; transition: all 0.2s; }
+    .wa-btn:hover { background: #1ebe5b; transform: translateY(-3px); box-shadow: 0 12px 32px rgba(37,211,102,0.3); }
+    .map-container { border-radius: 20px; overflow: hidden; height: 320px; }
+    .map-container iframe { width: 100%; height: 100%; border: none; }
+
+    /* FOOTER */
+    footer { background: var(--navy); border-top: 1px solid rgba(255,255,255,0.07); padding: 28px 6%; text-align: center; color: #475569; font-size: 0.85rem; }
+    footer span { color: var(--orange); }
+
+    /* FLOATING WA */
+    .wa-float { position: fixed; bottom: 28px; right: 28px; z-index: 999; background: #25D366; color: white; width: 56px; height: 56px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.6rem; text-decoration: none; box-shadow: 0 8px 24px rgba(37,211,102,0.4); animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100% { box-shadow: 0 8px 24px rgba(37,211,102,0.4); } 50% { box-shadow: 0 8px 40px rgba(37,211,102,0.65); } }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .calc-wrap, .order-wrap, .contact-wrap { grid-template-columns: 1fr; }
+      .calc-result { position: static; }
+    }
+    @media (max-width: 768px) {
+      .nav-links, .nav-cta { display: none; }
+      .hamburger { display: block; }
+      .hero-stats { gap: 24px; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- FLOATING WA -->
+<a class="wa-float" href="https://wa.me/6285938367369?text=Halo%20Anindita%20Print!" target="_blank">💬</a>
+
+<!-- LIGHTBOX GALERI -->
+<div class="lightbox" id="lightbox" onclick="closeLB(event)">
+  <div class="lightbox-inner">
+    <button class="lightbox-close" onclick="closeLB()">✕</button>
+    <div class="lightbox-icon" id="lbIcon"></div>
+    <div class="lightbox-title" id="lbTitle"></div>
+    <div class="lightbox-desc" id="lbDesc"></div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a class="logo" href="#"><span>Anindita</span> Print</a>
+  <ul class="nav-links">
+    <li><a href="#layanan">Layanan</a></li>
+    <li><a href="#harga">Harga</a></li>
+    <li><a href="#kalkulator">Kalkulator</a></li>
+    <li><a href="#galeri">Galeri</a></li>
+    <li><a href="#form-order">Order</a></li>
+    <li><a href="#kontak">Kontak</a></li>
+  </ul>
+  <a class="nav-cta" href="https://wa.me/6285938367369" target="_blank">Pesan Sekarang</a>
+  <button class="hamburger" onclick="toggleNav()">☰</button>
+</nav>
+<div class="mobile-menu" id="mobileNav">
+  <a href="#layanan" onclick="toggleNav()">Layanan</a>
+  <a href="#harga" onclick="toggleNav()">Harga</a>
+  <a href="#kalkulator" onclick="toggleNav()">🧮 Kalkulator</a>
+  <a href="#galeri" onclick="toggleNav()">🖼️ Galeri</a>
+  <a href="#form-order" onclick="toggleNav()">📝 Order Online</a>
+  <a href="#kontak" onclick="toggleNav()">Kontak</a>
+  <a href="https://wa.me/6281234567890" target="_blank">💬 Pesan via WA</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-dots"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Percetakan Terpercaya di Purbalingga</div>
+    <h1>Cetak Cepat,<br>Hasil <span class="accent">Berkualitas</span></h1>
+    <p class="hero-sub">Print, Fotokopi, Scan, dan berbagai layanan percetakan lainnya tersedia di <strong>Anindita Print</strong>. Harga terjangkau, pelayanan ramah, hasil terbaik.</p>
+    <div class="hero-actions">
+      <a class="btn-primary" href="https://wa.me/6285938367369?text=Halo%20Anindita%20Print!" target="_blank">💬 Pesan via WhatsApp</a>
+      <a class="btn-outline" href="#kalkulator">🧮 Hitung Estimasi</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-num">100+</div><div class="stat-label">Pelanggan Puas</div></div>
+      <div><div class="stat-num">6+</div><div class="stat-label">Layanan Tersedia</div></div>
+      <div><div class="stat-num">Fast</div><div class="stat-label">Proses Cepat</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- LAYANAN -->
+<section id="layanan">
+  <div class="section-tag">Apa yang Kami Tawarkan</div>
+  <h2 class="section-title" style="color:white">Layanan Kami</h2>
+  <p class="section-sub" style="color:#94A3B8">Semua kebutuhan percetakan dan dokumenmu bisa diselesaikan di satu tempat.</p>
+  <div class="services-grid">
+    <div class="service-card"><div class="service-icon">🖨️</div><div class="service-name">Print / Cetak</div><div class="service-desc">Print dokumen hitam-putih maupun warna dengan kualitas tajam di berbagai ukuran kertas.</div></div>
+    <div class="service-card"><div class="service-icon">📄</div><div class="service-name">Fotokopi</div><div class="service-desc">Fotokopi dokumen cepat dan hemat. Tersedia untuk semua ukuran dokumen.</div></div>
+    <div class="service-card"><div class="service-icon">🔍</div><div class="service-name">Scan Dokumen</div><div class="service-desc">Scan dokumen ke format digital (PDF/JPG) dengan resolusi tinggi dan hasil jernih.</div></div>
+    <div class="service-card"><div class="service-icon">🗂️</div><div class="service-name">Print Foto</div><div class="service-desc">Cetak foto kenangan, pas foto, maupun foto produk dengan warna vivid dan tajam.</div></div>
+    <div class="service-card"><div class="service-icon">✂️</div><div class="service-name">Dan Lainnya</div><div class="service-desc">Hubungi kami untuk layanan tambahan lainnya. Kami siap melayani kebutuhanmu!</div></div>
+  </div>
+</section>
+
+<!-- HARGA -->
+<section id="harga">
+  <div class="section-tag">Transparan & Terjangkau</div>
+  <h2 class="section-title">Daftar Harga</h2>
+  <p class="section-sub">Harga bersahabat tanpa biaya tersembunyi. Hubungi kami untuk kebutuhan spesifik.</p>
+  <div class="price-grid">
+    <div class="price-card">
+      <div class="price-header">🖨️ Print / Cetak</div>
+      <div class="price-body">
+        <div class="price-row"><span class="label">Hitam-Putih (A4)</span><span class="amount">Rp 500</span></div>
+        <div class="price-row"><span class="label">Warna (A4)</span><span class="amount">Rp 1.500</span></div>
+        <div class="price-row"><span class="label">Hitam-Putih (F4/Folio)</span><span class="amount">Rp 700</span></div>
+        <div class="price-row"><span class="label">Warna (F4/Folio)</span><span class="amount">Rp 2.000</span></div>
+        <p class="price-note">* Harga dapat berubah sewaktu-waktu</p>
+      </div>
+    </div>
+    <div class="price-card">
+      <div class="price-header dark">📄 Fotokopi</div>
+      <div class="price-body">
+        <div class="price-row"><span class="label">A4 per lembar</span><span class="amount">Rp 300</span></div>
+        <div class="price-row"><span class="label">Bolak-balik</span><span class="amount">Rp 500</span></div>
+        <div class="price-row"><span class="label">KTP / Dokumen kecil</span><span class="amount">Rp 500</span></div>
+        <div class="price-row"><span class="label">Paket 50 lembar+</span><span class="amount">Nego</span></div>
+        <p class="price-note">* Makin banyak makin hemat</p>
+      </div>
+    </div>
+    <div class="price-card">
+      <div class="price-header">🔍 Scan & Lainnya</div>
+      <div class="price-body">
+        <div class="price-row"><span class="label">Scan per halaman</span><span class="amount">Rp 2.000</span></div>
+        <div class="price-row"><span class="label">Laminating A4</span><span class="amount">Rp 3.000</span></div>
+        <div class="price-row"><span class="label">Laminating KTP</span><span class="amount">Rp 2.000</span></div>
+        <div class="price-row"><span class="label">Jilid dokumen</span><span class="amount">Rp 5.000</span></div>
+        <p class="price-note">* Tanya harga print foto via WA</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ KALKULATOR HARGA ═══ -->
+<section id="kalkulator">
+  <div class="section-tag">✨ Fitur Baru</div>
+  <h2 class="section-title">🧮 Kalkulator Harga</h2>
+  <p class="section-sub" style="color:#94A3B8">Hitung estimasi biaya sebelum datang ke toko. Hasil langsung dikirim ke WhatsApp!</p>
+  <div class="calc-wrap">
+    <div class="calc-form">
+      <div class="calc-group">
+        <label class="calc-label">Jenis Layanan</label>
+        <select class="calc-select" id="cService" onchange="calc()">
+          <option value="pbw_a4">Print Hitam-Putih A4 – Rp 500/hal</option>
+          <option value="pcl_a4">Print Warna A4 – Rp 1.500/hal</option>
+          <option value="pbw_f4">Print Hitam-Putih F4 – Rp 700/hal</option>
+          <option value="pcl_f4">Print Warna F4 – Rp 2.000/hal</option>
+          <option value="fkp_a4">Fotokopi A4 – Rp 300/hal</option>
+          <option value="fkp_bb">Fotokopi Bolak-balik – Rp 500/hal</option>
+          <option value="scan">Scan Dokumen – Rp 2.000/hal</option>
+          <option value="lam_a4">Laminating A4 – Rp 3.000/lbr</option>
+          <option value="lam_ktp">Laminating KTP – Rp 2.000/lbr</option>
+          <option value="jilid">Jilid Dokumen – Rp 5.000/buku</option>
+        </select>
+      </div>
+      <div class="calc-group">
+        <label class="calc-label" id="cQtyLbl">Jumlah Halaman</label>
+        <div class="qty-wrap">
+          <button class="qty-btn" onclick="adjQty('cQty',-1)">−</button>
+          <input class="qty-val" id="cQty" type="number" value="1" min="1" oninput="calc()"/>
+          <button class="qty-btn" onclick="adjQty('cQty',1)">+</button>
+        </div>
+      </div>
+      <div class="calc-group">
+        <label class="calc-label">Jumlah Rangkap / Salinan</label>
+        <div class="qty-wrap">
+          <button class="qty-btn" onclick="adjQty('cRgk',-1)">−</button>
+          <input class="qty-val" id="cRgk" type="number" value="1" min="1" oninput="calc()"/>
+          <button class="qty-btn" onclick="adjQty('cRgk',1)">+</button>
+        </div>
+      </div>
+      <div class="calc-group">
+        <label class="calc-label">Catatan Tambahan (opsional)</label>
+        <input class="calc-input" id="cNote" type="text" placeholder="contoh: kertas tebal, cetak bolak-balik..." oninput="calc()"/>
+      </div>
+    </div>
+
+    <div class="calc-result">
+      <div class="calc-result-label">Estimasi Biaya untuk</div>
+      <div class="calc-result-title" id="cName">Print Hitam-Putih A4</div>
+      <div class="calc-breakdown">
+        <div class="calc-row"><span>Harga satuan</span><span id="cUnit">Rp 500</span></div>
+        <div class="calc-row"><span id="cQLbl2">Jumlah halaman</span><span id="cQVal">1 hal</span></div>
+        <div class="calc-row"><span>Rangkap</span><span id="cRVal">× 1</span></div>
+        <div class="calc-row total"><span>TOTAL ESTIMASI</span><span></span></div>
+      </div>
+      <div class="calc-total-price" id="cTotal">Rp 500</div>
+      <div class="calc-total-note">* Estimasi awal. Harga final dikonfirmasi di toko.</div>
+      <a class="calc-wa-btn" id="cWaBtn" href="#" target="_blank">💬 Langsung Pesan via WA</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ GALERI ═══ -->
+<section id="galeri">
+  <div class="section-tag">✨ Fitur Baru</div>
+  <h2 class="section-title">🖼️ Galeri Hasil</h2>
+  <p class="section-sub">Contoh hasil layanan percetakan kami yang berkualitas dan memuaskan pelanggan.</p>
+  <div class="gallery-tabs">
+    <button class="gtab active" onclick="filterGal('all',this)">Semua</button>
+    <button class="gtab" onclick="filterGal('print',this)">Print Dokumen</button>
+    <button class="gtab" onclick="filterGal('foto',this)">Print Foto</button>
+    <button class="gtab" onclick="filterGal('scan',this)">Scan</button>
+  </div>
+  <div class="gallery-grid" id="galGrid"></div>
+</section>
+
+<!-- ═══ FORM ORDER ONLINE ═══ -->
+<section id="form-order">
+  <div class="section-tag">✨ Fitur Baru</div>
+  <h2 class="section-title">📝 Order Online</h2>
+  <p class="section-sub">Isi form di bawah — pesananmu langsung terkirim otomatis ke WhatsApp kami!</p>
+  <div class="order-wrap">
+    <div class="order-info">
+      <div class="order-benefit">
+        <div class="order-benefit-icon">⚡</div>
+        <div><div class="order-benefit-title">Respon Cepat</div><div class="order-benefit-desc">Pesanan langsung masuk ke WA kami dan dikonfirmasi dalam hitungan menit.</div></div>
+      </div>
+      <div class="order-benefit">
+        <div class="order-benefit-icon">📁</div>
+        <div><div class="order-benefit-title">Kirim File Mudah</div><div class="order-benefit-desc">Setelah form terkirim, WhatsApp terbuka otomatis — tinggal lampirkan file kamu.</div></div>
+      </div>
+      <div class="order-benefit">
+        <div class="order-benefit-icon">💰</div>
+        <div><div class="order-benefit-title">Harga Transparan</div><div class="order-benefit-desc">Harga dikonfirmasi sebelum cetak. Tidak ada biaya tersembunyi.</div></div>
+      </div>
+      <div class="order-benefit">
+        <div class="order-benefit-icon">📍</div>
+        <div><div class="order-benefit-title">Ambil di Toko</div><div class="order-benefit-desc">Hasil cetak diambil langsung di lokasi kami, Kalimanah, Purbalingga.</div></div>
+      </div>
+    </div>
+    <div class="order-form">
+      <h3 style="font-family:'Syne',sans-serif;font-weight:800;margin-bottom:24px;font-size:1.2rem">Form Pemesanan</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Nama Lengkap *</label>
+          <input class="form-control" id="oNama" type="text" placeholder="contoh: Budi Santoso"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">No. HP / WA *</label>
+          <input class="form-control" id="oHp" type="text" placeholder="contoh: 08123..."/>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Jenis Layanan *</label>
+        <select class="form-control" id="oLayanan">
+          <option value="">-- Pilih Layanan --</option>
+          <option>Print Hitam-Putih (A4)</option>
+          <option>Print Warna (A4)</option>
+          <option>Print Hitam-Putih (F4/Folio)</option>
+          <option>Print Warna (F4/Folio)</option>
+          <option>Fotokopi A4</option>
+          <option>Fotokopi Bolak-balik</option>
+          <option>Scan Dokumen</option>
+          <option>Laminating A4</option>
+          <option>Laminating KTP</option>
+          <option>Jilid Dokumen</option>
+          <option>Print Foto</option>
+          <option>Lainnya</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Jumlah Hal / Lembar</label>
+          <input class="form-control" id="oJumlah" type="number" placeholder="10" min="1"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Jumlah Rangkap</label>
+          <input class="form-control" id="oRangkap" type="number" placeholder="1" min="1"/>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Catatan / Keterangan</label>
+        <textarea class="form-control" id="oCatatan" rows="3" placeholder="contoh: kertas HVS 80gr, cetak bolak-balik, warna cerah..." style="resize:vertical"></textarea>
+      </div>
+      <button class="form-submit" onclick="kirimOrder()">💬 Kirim Pesanan via WhatsApp</button>
+      <p class="form-note">Setelah klik, WhatsApp terbuka otomatis dengan pesan terisi lengkap. Tinggal kirim dan lampirkan file!</p>
+    </div>
+  </div>
+</section>
+
+<!-- CARA ORDER -->
+<section id="order">
+  <div class="section-tag">Mudah & Cepat</div>
+  <h2 class="section-title">Cara Pesan</h2>
+  <p class="section-sub">Bisa lewat form online atau datang langsung. Semua serba mudah!</p>
+  <div class="steps">
+    <div class="step-card"><div class="step-num">1</div><div class="step-icon">📝</div><div class="step-title">Isi Form / Chat WA</div><div class="step-desc">Isi form order online di atas atau langsung chat via WhatsApp kami.</div></div>
+    <div class="step-card"><div class="step-num">2</div><div class="step-icon">📁</div><div class="step-title">Kirim File</div><div class="step-desc">Kirim file dokumen/foto yang ingin dicetak atau discan via WhatsApp.</div></div>
+    <div class="step-card"><div class="step-num">3</div><div class="step-icon">✅</div><div class="step-title">Konfirmasi & Bayar</div><div class="step-desc">Konfirmasi pesanan dan harga. Bayar di tempat saat ambil hasil.</div></div>
+    <div class="step-card"><div class="step-num">4</div><div class="step-icon">🚀</div><div class="step-title">Ambil di Toko</div><div class="step-desc">Ambil hasil cetakan langsung di toko kami yang nyaman dan bersih.</div></div>
+  </div>
+</section>
+
+<!-- KONTAK -->
+<section id="kontak">
+  <div class="section-tag" style="color:var(--orange)">Temukan Kami</div>
+  <h2 class="section-title">Lokasi & Kontak</h2>
+  <p class="section-sub">Kami berlokasi di Purbalingga dan siap melayanimu setiap hari.</p>
+  <div class="contact-wrap">
+    <div class="contact-info">
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <div><div class="contact-label">Alamat</div><div class="contact-val">Karangpoh Kulon, Kalikabong, Kec. Kalimanah,<br>Kabupaten Purbalingga, Jawa Tengah 53371</div></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">⏰</div>
+        <div><div class="contact-label">Jam Operasional</div><div class="contact-val">Setiap Hari 24 Jam</div></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📱</div>
+        <div><div class="contact-label">WhatsApp</div><div class="contact-val">+6285938367369<br><small style="color:#64748B">(ganti dengan nomor asli)</small></div></div>
+      </div>
+      <a class="wa-btn" href="https://wa.me/6285938367369?text=Halo%20Anindita%20Print!" target="_blank">💬 Chat WhatsApp Sekarang</a>
+    </div>
+    <div class="map-container">
+      <iframe src="https://maps.google.com/maps?q=Karangpoh+Kulon+Kalikabong+Kalimanah+Purbalingga&output=embed" allowfullscreen loading="lazy"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 <span>Anindita Print</span> — Percetakan Terpercaya di Purbalingga, Jawa Tengah</p>
+  <p style="margin-top:6px">Karangpoh Kulon, Kalikabong, Kec. Kalimanah, Purbalingga 53371</p>
+</footer>
+
+<script>
+// ── NAV MOBILE ──
+function toggleNav() {
+  document.getElementById('mobileNav').classList.toggle('open');
+}
+
+// ── KALKULATOR ──
+const PR = {
+  pbw_a4:  { p: 500,  u: 'halaman', n: 'Print Hitam-Putih A4' },
+  pcl_a4:  { p: 1500, u: 'halaman', n: 'Print Warna A4' },
+  pbw_f4:  { p: 700,  u: 'halaman', n: 'Print Hitam-Putih F4' },
+  pcl_f4:  { p: 2000, u: 'halaman', n: 'Print Warna F4' },
+  fkp_a4:  { p: 300,  u: 'halaman', n: 'Fotokopi A4' },
+  fkp_bb:  { p: 500,  u: 'halaman', n: 'Fotokopi Bolak-balik' },
+  scan:    { p: 2000, u: 'halaman', n: 'Scan Dokumen' },
+  lam_a4:  { p: 3000, u: 'lembar',  n: 'Laminating A4' },
+  lam_ktp: { p: 2000, u: 'lembar',  n: 'Laminating KTP' },
+  jilid:   { p: 5000, u: 'buku',    n: 'Jilid Dokumen' },
+};
+
+function rp(n) { return 'Rp ' + n.toLocaleString('id-ID'); }
+
+function calc() {
+  const key = document.getElementById('cService').value;
+  const qty = Math.max(1, parseInt(document.getElementById('cQty').value) || 1);
+  const rgk = Math.max(1, parseInt(document.getElementById('cRgk').value) || 1);
+  const note = document.getElementById('cNote').value;
+  const d = PR[key];
+  const total = d.p * qty * rgk;
+
+  document.getElementById('cName').textContent = d.n;
+  document.getElementById('cUnit').textContent = rp(d.p);
+  document.getElementById('cQLbl2').textContent = 'Jumlah ' + d.u;
+  document.getElementById('cQVal').textContent = qty + ' ' + d.u;
+  document.getElementById('cRVal').textContent = '× ' + rgk + ' rangkap';
+  document.getElementById('cTotal').textContent = rp(total);
+
+  const notePart = note ? `%0AKeterangan: ${encodeURIComponent(note)}` : '';
+  const msg = `Halo Anindita Print!%0ASaya ingin memesan:%0A%0A🖨️ Layanan: ${encodeURIComponent(d.n)}%0A📄 Jumlah: ${qty} ${d.u}%0A🔢 Rangkap: ${rgk}x${notePart}%0A💰 Estimasi: ${encodeURIComponent(rp(total))}%0A%0AMohon dikonfirmasi. Terima kasih! 🙏`;
+  document.getElementById('cWaBtn').href = `https://wa.me/6285938367369?text=${msg}`;
+}
+
+function adjQty(id, d) {
+  const el = document.getElementById(id);
+  el.value = Math.max(1, (parseInt(el.value) || 1) + d);
+  calc();
+}
+
+calc();
+
+// ── GALERI ──
+const GAL = [
+  { cat:'print', i:'📄', l:'Dokumen Skripsi',  c:'c1', t:'Print Dokumen Skripsi',  desc:'Print skripsi 120 halaman, HVS 80gr, hitam-putih tajam & bersih.' },
+  { cat:'foto',  i:'🖼️', l:'Foto 4R Warna',    c:'c2', t:'Print Foto 4R Warna',   desc:'Print foto 4R warna vivid, cocok untuk kenangan & dokumen.' },
+  { cat:'jilid', i:'📚', l:'Jilid Laporan PKL', c:'c3', t:'Jilid Laporan',         desc:'Jilid laporan PKL & magang, cover soft/hard, rapi profesional.' },
+  { cat:'print', i:'🗂️', l:'Print Formulir',    c:'c4', t:'Print Formulir & Surat',desc:'Print formulir, surat, undangan, kertas HVS berbagai ukuran.' },
+  { cat:'scan',  i:'🔍', l:'Scan KTP/Ijazah',   c:'c1', t:'Scan Dokumen Penting',  desc:'Scan dokumen ke PDF/JPG, resolusi tinggi & hasil jernih.' },
+  { cat:'jilid', i:'✨', l:'Laminating ID Card', c:'c2', t:'Laminating Kartu',      desc:'Laminating kartu nama, KTP, foto agar awet & tahan lama.' },
+  { cat:'foto',  i:'🎓', l:'Pas Foto Wisuda',   c:'c3', t:'Cetak Pas Foto',        desc:'Pas foto formal 2x3, 3x4, 4x6 warna & hitam-putih.' },
+  { cat:'print', i:'📋', l:'Print Proposal',    c:'c4', t:'Print Proposal Bisnis', desc:'Print proposal bisnis & penelitian dengan kualitas tajam.' },
+];
+
+function renderGal(filter) {
+  const items = filter === 'all' ? GAL : GAL.filter(x => x.cat === filter);
+  document.getElementById('galGrid').innerHTML = items.map(item => `
+    <div class="gallery-item" onclick='openLB(${JSON.stringify(item)})'>
+      <div class="gallery-thumb ${item.c}">
+        <span class="gi">${item.i}</span>
+        <span class="gallery-thumb-label">${item.l}</span>
+      </div>
+      <div class="gallery-overlay">
+        <div class="gallery-overlay-icon">🔎</div>
+        <div class="gallery-overlay-text">${item.t}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function filterGal(cat, btn) {
+  document.querySelectorAll('.gtab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  renderGal(cat);
+}
+
+function openLB(item) {
+  document.getElementById('lbIcon').textContent = item.i;
+  document.getElementById('lbTitle').textContent = item.t;
+  document.getElementById('lbDesc').innerHTML = item.desc + `<br><br><a href="https://wa.me/6285938367369?text=Halo%2C%20saya%20tertarik%20layanan%20${encodeURIComponent(item.t)}" target="_blank" style="color:var(--orange);font-weight:700;text-decoration:none">💬 Pesan Layanan Ini →</a>`;
+  document.getElementById('lightbox').classList.add('open');
+}
+
+function closeLB(e) {
+  if (!e || e.target.id === 'lightbox') document.getElementById('lightbox').classList.remove('open');
+}
+
+renderGal('all');
+
+// ── FORM ORDER ──
+function kirimOrder() {
+  const nama = document.getElementById('oNama').value.trim();
+  const hp = document.getElementById('oHp').value.trim();
+  const layanan = document.getElementById('oLayanan').value;
+  const jumlah = document.getElementById('oJumlah').value;
+  const rangkap = document.getElementById('oRangkap').value;
+  const catatan = document.getElementById('oCatatan').value.trim();
+
+  if (!nama) { alert('⚠️ Harap isi nama lengkap!'); return; }
+  if (!hp)   { alert('⚠️ Harap isi nomor HP/WA!'); return; }
+  if (!layanan) { alert('⚠️ Harap pilih jenis layanan!'); return; }
+
+  let msg = `Halo Anindita Print! 👋%0ASaya ingin memesan:%0A%0A`;
+  msg += `👤 Nama    : ${encodeURIComponent(nama)}%0A`;
+  msg += `📱 No. WA  : ${encodeURIComponent(hp)}%0A`;
+  msg += `🖨️ Layanan : ${encodeURIComponent(layanan)}%0A`;
+  if (jumlah)  msg += `📄 Jumlah  : ${encodeURIComponent(jumlah)} halaman/lembar%0A`;
+  if (rangkap) msg += `🔢 Rangkap : ${encodeURIComponent(rangkap)}x%0A`;
+  if (catatan) msg += `📝 Catatan : ${encodeURIComponent(catatan)}%0A`;
+  msg += `%0AMohon dikonfirmasi. Terima kasih! 🙏`;
+
+  window.open(`https://wa.me/6285938367369?text=${msg}`, '_blank');
+}
+</script>
+</body>
+</html>
